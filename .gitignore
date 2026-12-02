@@ -1,0 +1,29 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Local tooling
+node_modules/
+.python-version
+__pycache__/
+*.pyc
+
+# Build / deploy leftovers
+dist/
+.netlify/
+.vercel/
+
+# Private sources that must never be published
+assets/raw/
+_private/
+_*.html
+*.psd
+*.ai
+
+# Local env files
+.env
+.env.*

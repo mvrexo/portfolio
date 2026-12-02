@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mariah Halim monogram">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#168BFF"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#080F1B"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#223247" stroke-width="1.5"/>
+  <path d="M14 46V18h4.6l8.4 12.6L35.4 18H40v28h-4.6V25.9l-7 10.4h-2.8l-7-10.4V46z" fill="url(#g)"/>
+  <path d="M44 46V18h4.4v11.4h2.4V18H55v28h-4.2V33.8h-2.4V46z" fill="#F8FAFC" opacity=".92"/>
+</svg>

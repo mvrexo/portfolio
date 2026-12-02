@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Keep the site crawlable; no private areas exist.
+Sitemap: https://example.com/sitemap.xml
