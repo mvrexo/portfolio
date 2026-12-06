@@ -76,7 +76,7 @@
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 1023) closeNav();
+    if (window.innerWidth > 1119) closeNav();
   });
 
   /* ---------- smooth anchor scrolling with header offset ---------- */

@@ -106,7 +106,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   left: 16px; top: -60px;
   z-index: 200;
   padding: 10px 16px;
-  background: var(--accent);
+  background: #0D6FD8;
   color: #fff;
   border-radius: 8px;
   font-weight: 600;
@@ -123,6 +123,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 .section { padding-block: clamp(64px, 8vw, 112px); position: relative; }
+section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 .section--alt { background: linear-gradient(180deg, var(--bg-2), var(--bg)); }
 
 .section-head { max-width: 680px; margin-bottom: clamp(32px, 4vw, 52px); }
@@ -178,7 +179,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn .ico, .btn .sprite-brand { width: 17px; height: 17px; }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), #0f6ed6);
+  background: linear-gradient(135deg, #0E74E2, #0B5FC0);
   color: #fff;
   box-shadow: 0 12px 30px -14px rgba(22, 139, 255, .85), inset 0 1px 0 rgba(255, 255, 255, .18);
 }
@@ -252,8 +253,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   flex-direction: column;
   gap: 2px;
   line-height: 1;
+  flex: 0 0 auto;
+  min-width: 0;
 }
 .brand-name {
+  white-space: nowrap;
   font-family: var(--font-head);
   font-size: 1.16rem;
   font-weight: 800;
@@ -261,6 +265,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .brand-name em { font-style: normal; color: var(--accent-2); }
 .brand-sub {
+  white-space: nowrap;
   font-size: 9.5px;
   letter-spacing: .22em;
   color: var(--muted-2);
@@ -270,11 +275,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
 }
 .nav-link {
   position: relative;
-  padding: 10px 12px;
+  padding: 10px 11px;
   font-size: .875rem;
   font-weight: 500;
   color: var(--muted);
@@ -284,7 +289,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav-link::after {
   content: "";
   position: absolute;
-  left: 12px; right: 12px; bottom: 4px;
+  left: 11px; right: 11px; bottom: 4px;
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
@@ -296,7 +301,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav-link.is-active { color: var(--ink); }
 .nav-link.is-active::after { transform: scaleX(1); }
 
-.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-actions { display: flex; align-items: center; gap: 10px; flex: none; }
 
 .nav-toggle {
   display: none;
@@ -306,6 +311,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: rgba(17, 30, 45, .7);
   place-items: center;
   position: relative;
+  flex: none;
 }
 .nav-toggle span,
 .nav-toggle span::before,
@@ -702,7 +708,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .chip:hover { color: var(--ink); border-color: rgba(56, 189, 248, .4); }
 .chip.is-active {
   color: #fff;
-  background: linear-gradient(135deg, rgba(22, 139, 255, .95), rgba(15, 110, 214, .95));
+  background: linear-gradient(135deg, rgba(14, 116, 226, .96), rgba(11, 95, 192, .96));
   border-color: transparent;
   box-shadow: 0 10px 24px -16px rgba(22, 139, 255, .9);
 }
@@ -715,8 +721,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 1.8vw, 22px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 26px);
 }
 
 .project-card {
@@ -739,7 +745,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   padding: 0;
   background: #0A1524;
   overflow: hidden;
@@ -813,14 +819,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .project-year { color: var(--muted-2); }
 .project-title {
-  font-size: 1.02rem;
+  font-size: 1.1rem;
   font-weight: 700;
   margin-top: 10px;
   line-height: 1.35;
 }
 .project-desc {
   margin-top: 8px;
-  font-size: .845rem;
+  max-width: 58ch;
+  font-size: .865rem;
   color: var(--muted);
   line-height: 1.65;
 }
@@ -1465,7 +1472,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero-portrait { max-width: 440px; }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1119px) {
   :root { --header-h: 68px; }
 
   .nav-toggle { display: grid; }
@@ -1520,12 +1527,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 767px) {
   body { font-size: 15.5px; }
 
+  .nav-inner { gap: 12px; }
+  .nav-actions .btn { min-height: 44px; }
+
   .hero { padding-top: calc(var(--header-h) + 14px); }
   .hero-title { font-size: clamp(2.3rem, 10vw, 3.1rem); }
   .hero-desc { font-size: .95rem; }
   .hero-cta { gap: 10px; }
   .hero-cta .btn { flex: 1 1 46%; }
-  .hero-portrait { max-width: min(340px, 84vw); }
+  .hero-portrait { max-width: min(340px, 84vw); margin-top: 22px; }
   .hero-portrait img { max-height: none; }
   .availability { font-size: .76rem; }
 
@@ -1560,6 +1570,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 @media (max-width: 420px) {
+  .brand-sub { display: none; }
+  .availability { font-size: .78rem; padding: 8px 12px; }
+  .availability .sep { display: none; }
   .hero-cta .btn { flex: 1 1 100%; }
   .hero-portrait { max-width: min(300px, 82vw); }
   .brand-name { font-size: 1.05rem; }

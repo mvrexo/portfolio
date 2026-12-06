@@ -9,64 +9,6 @@
 
 const PROJECTS = [
   {
-    id: 'stock',
-    title: 'Deep Learning for Malaysian Stock Price Prediction: LSTM vs Transformer',
-    shortTitle: 'Malaysian Stock Price Prediction',
-    category: 'Machine Learning & Data Analytics',
-    tags: ['machine-learning', 'data-analytics'],
-    year: '2026',
-    tech: ['Python', 'TensorFlow', 'Keras', 'Pandas', 'NumPy'],
-    mediaTag: 'Model evaluation',
-    shots: [
-      {
-        src: 'assets/images/projects/stock-model-evaluation.webp',
-        alt: 'Four evaluation charts for Maybank, IHH Healthcare and PETRONAS Gas showing MAE, RMSE, MAPE and R-squared',
-        caption: 'Evaluation output for the three Bursa Malaysia stocks: MAE, RMSE, MAPE and R². The IHH Healthcare R² of 0.97 is the figure cited in the summary; the weaker Maybank R² is reported as-is rather than hidden.'
-      }
-    ],
-    status: 'Completed — academic project (2026)',
-    metrics: [
-      { value: '11+ yrs', label: 'Daily market data analysed' },
-      { value: '13', label: 'Engineered features & indicators' },
-      { value: '0.97', label: 'R² — IHH Healthcare (LSTM)' },
-      { value: '8 / 9', label: 'Market regimes where LSTM led' }
-    ],
-    overview:
-      'A comparative deep-learning study of LSTM and Transformer architectures applied to three Bursa Malaysia listed companies. The work covers dataset assembly, feature engineering, model training and an evaluation protocol designed to test the models on unseen, later-period data rather than on the data they learned from.',
-    problem:
-      'Deep sequence models are frequently presented as accurate price forecasters, yet published claims often rely on random train/test splits that leak future information into training. The project set out to benchmark two architectures under a realistic, chronological evaluation protocol and to report where the models genuinely fail.',
-    objectives: [
-      'Benchmark LSTM and Transformer architectures on identical Malaysian market data.',
-      'Engineer a compact set of market features and technical indicators suited to daily data.',
-      'Evaluate models with a chronological 70/10/20 split and a truly unseen 2025–2026 backtest.',
-      'Report model limitations honestly, including directional accuracy.'
-    ],
-    responsibilities: [
-      'Assembled and cleaned more than 11 years of daily price data (2015–2026) for Maybank, IHH Healthcare and PETRONAS Gas.',
-      'Engineered 13 market features and indicators to support time-series modelling.',
-      'Built and tuned both LSTM and Transformer pipelines in TensorFlow/Keras.',
-      'Designed the evaluation protocol: chronological split, scaling fitted on training data only, and backtesting on unseen 2025–2026 periods.',
-      'Ran nine market-regime tests to compare the two architectures beyond a single headline score.'
-    ],
-    features: [
-      'Two competing sequence architectures trained on the same feature set.',
-      'Per-company models with a shared evaluation protocol.',
-      'Regime-based comparison across nine market conditions.',
-      'Diagnostic reporting on prediction direction, not only on error magnitude.'
-    ],
-    results: [
-      'LSTM achieved an R² of 0.97 for IHH Healthcare price modelling.',
-      'LSTM outperformed the Transformer in eight of nine market-regime tests.',
-      'The evaluation exposed a directional accuracy of approximately 39–42%.'
-    ],
-    limitations: [
-      'R² of 0.97 measures how closely the model tracks the price series; it is not a measure of profit, forecast reliability or directional accuracy.',
-      'Directional accuracy of 39–42% means the models did not reliably predict whether the next price move would be up or down.',
-      'The study recommends reformulating the task as a classification problem and adopting walk-forward validation before any practical use.',
-      'This is academic research on historical data — it is not investment advice and was never used for trading.'
-    ],
-  },
-  {
     id: 'bi-dashboard',
     title: 'BI Dashboard for Home-Based Kuih and Dessert',
     shortTitle: 'BI Dashboard for Kuih Business',
@@ -301,7 +243,6 @@ const countEl = document.getElementById('projects-count');
 
 const CATEGORY_LABEL = {
   'data-analytics': 'Data Analytics',
-  'machine-learning': 'Machine Learning',
   'business-intelligence': 'Business Intelligence',
   mobile: 'Mobile Development',
   iot: 'IoT'
@@ -508,7 +449,7 @@ if (modal) {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderProjects();
-  // Deep link: #project-stock opens that case study
+  // Deep link: #project-bi-dashboard opens that case study
   const hash = window.location.hash;
   if (hash.startsWith('#project-')) {
     const id = hash.replace('#project-', '');
@@ -518,7 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 window.MariahProjects = { PROJECTS, openProject, closeProject };
 
-// Support in-page links and external deep links like #project-stock
+// Support in-page links and external deep links like #project-securetabung
 window.addEventListener('hashchange', () => {
   const hash = window.location.hash;
   if (hash.startsWith('#project-')) {
